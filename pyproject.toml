@@ -1,0 +1,29 @@
+[project]
+name = "claude-cli"
+version = "0.1.0"
+description = "Legitimate Claude-backed CLI: chat, swarm, OpenAI-compatible local proxy."
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.40",
+    "httpx[socks]>=0.27",
+    "fastapi>=0.110",
+    "uvicorn>=0.30",
+    "pydantic>=2.6",
+    "click>=8.1",
+    "pypdf>=4.0",
+    "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+]
+
+[project.scripts]
+claude-cli = "claude_cli.cli:main"
+
+[tool.setuptools]
+packages = ["claude_cli"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
